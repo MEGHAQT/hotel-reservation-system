@@ -80,7 +80,7 @@ body {
 
 /* Lift */
 .lift {
-  width: 120px;
+  width: 160px;
   height: 520px;
   background: linear-gradient(#334155, #020617);
   border-radius: 12px;
@@ -171,4 +171,24 @@ body {
   background: #2563eb;
   color: white;
   cursor: pointer;
+}
+
+.lift-area {
+  display: flex;
+  gap: 12px;
+}
+
+.floors {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.floor-label {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #93c5fd;
+  font-weight: bold;
 }

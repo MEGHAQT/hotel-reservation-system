@@ -1,3 +1,4 @@
+const floorsDiv = document.getElementById("floors");
 const roomsGrid = document.getElementById("roomsGrid");
 const infoPanel = document.getElementById("infoPanel");
 const popup = document.getElementById("popup");
@@ -27,29 +28,48 @@ for (let floor = 1; floor <= TOTAL_FLOORS; floor++) {
 /* Render */
 function render(selected = []) {
   roomsGrid.innerHTML = "";
+  floorsDiv.innerHTML = "";
 
   for (let floor = 10; floor >= 1; floor--) {
+
+    // Floor label
+    const label = document.createElement("div");
+    label.className = "floor-label";
+    label.textContent = "Floor " + floor;
+    floorsDiv.appendChild(label);
+
+    // Rooms row
     const row = document.createElement("div");
     row.className = "floor-row";
 
-    const floorRooms = rooms.filter(r => r.floor === floor);
+    const floorRooms = rooms
+      .filter(r => r.floor === floor)
+      .sort((a, b) => a.pos - b.pos);
 
-    floorRooms.forEach(r => {
-      const div = document.createElement("div");
-      div.className = "room";
-      div.textContent = r.id;
-      if (r.booked) div.classList.add("booked");
-      if (selected.includes(r.id)) div.classList.add("selected");
-      row.appendChild(div);
+    floorRooms.forEach(room => {
+      const box = document.createElement("div");
+      box.className = "room";
+      box.textContent = room.id;
+
+      if (room.booked) box.classList.add("booked");
+      if (selected.includes(room.id)) box.classList.add("selected");
+
+      row.appendChild(box);
     });
 
+    // Padding for floor 10
     if (floor === 10) {
-      for (let i = 0; i < 3; i++) row.appendChild(document.createElement("div"));
+      for (let i = 0; i < 3; i++) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        row.appendChild(empty);
+      }
     }
 
     roomsGrid.appendChild(row);
   }
 }
+
 
 /* Travel time */
 function travelTime(a, b) {
@@ -104,15 +124,30 @@ function bookRooms() {
 /* Random */
 document.getElementById("randomBtn").onclick = () => {
   const count = Number(document.getElementById("occupiedCount").value);
-  if (count < 0 || count > rooms.length) return;
 
-  rooms.forEach(r => r.booked = false);
-  rooms.sort(() => Math.random() - 0.5);
-  rooms.slice(0, count).forEach(r => r.booked = true);
+  if (count < 0 || count > rooms.length) {
+    showPopup("Please enter a valid number of rooms to pre-occupy.");
+    return;
+  }
 
-  infoPanel.innerHTML = "<h3>Booking Info</h3><p>Random occupancy generated</p>";
+  // Reset all rooms
+  rooms.forEach(room => room.booked = false);
+
+  // Shuffle a COPY, not the original array
+  const randomRooms = [...rooms]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, count);
+
+  randomRooms.forEach(room => room.booked = true);
+
+  infoPanel.innerHTML = `
+    <h3>Booking Info</h3>
+    <p>${count} rooms randomly pre-occupied</p>
+  `;
+
   render();
 };
+
 
 /* Reset */
 document.getElementById("resetBtn").onclick = () => {
