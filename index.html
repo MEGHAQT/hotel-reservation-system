@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hotel Reservation System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <h1 class="title">Hotel Reservation System</h1>
+
+  <!-- Controls -->
+  <div class="controls">
+
+    <div class="control-box">
+      <input type="number" id="roomCount" placeholder="Rooms to book (1–5)">
+      <button id="bookBtn">Book</button>
+    </div>
+
+    <div class="control-box">
+      <input type="number" id="occupiedCount" placeholder="Pre-occupied rooms">
+      <button id="randomBtn">Random</button>
+    </div>
+
+    <div class="control-box">
+      <button id="resetBtn" class="reset">Reset</button>
+    </div>
+
+  </div>
+
+  <!-- Layout -->
+  <div class="layout">
+
+    <div class="lift">
+      <span>Lift / Stairs</span>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid"></div>
+
+    <div class="info-panel" id="infoPanel">
+      <h3>Booking Info</h3>
+      <p>No booking yet</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div class="emoji">😔</div>
+    <p id="popupMessage"></p>
+    <button onclick="closePopup()">Okay</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
